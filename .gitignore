@@ -1,0 +1,65 @@
+# Конфигурационные файлы с паролями
+config/database.php
+
+# Временные файлы
+*.tmp
+*.temp
+*.log
+*.cache
+
+# Файлы операционной системы
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE файлы
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Загруженные пользователями файлы (можно раскомментировать если нужно)
+# uploads/*/
+
+# Временные тестовые файлы
+test_*.php
+check_*.php
+make_admin.php
+reset_password.php
+
+# Логи и отладочная информация
+error.log
+debug.log
+*.error
+*.debug
+
+# Кеш файлы
+cache/
+tmp/
+
+# Composer зависимости (если используется)
+vendor/
+composer.lock
+
+# Node.js зависимости (если используется)
+node_modules/
+package-lock.json
+yarn.lock
+
+# Backup файлы
+*.bak
+*.backup
+*.old
+
+# SSL сертификаты и ключи
+*.pem
+*.key
+*.crt
+*.csr
+
+# Файлы с чувствительными данными
+.env
+.env.local
+.env.production
+secrets.php
