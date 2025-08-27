@@ -1,0 +1,85 @@
+<?php
+/**
+ * Конфигурация подключения к базе данных
+ * 
+ * Скопируйте этот файл как database.php и настройте под ваши параметры
+ */
+
+// Настройки подключения к базе данных
+define('DB_HOST', 'localhost');
+define('DB_NAME', 'your_database_name');
+define('DB_USER', 'your_username');
+define('DB_PASS', 'your_password');
+define('DB_CHARSET', 'utf8mb4');
+
+// Настройки безопасности
+ini_set('display_errors', 0);
+ini_set('log_errors', 1);
+error_reporting(E_ALL);
+
+// Настройки временной зоны
+date_default_timezone_set('Europe/Moscow');
+
+// Настройки загрузки файлов
+ini_set('upload_max_filesize', '10M');
+ini_set('post_max_size', '10M');
+ini_set('max_execution_time', 300);
+ini_set('memory_limit', '256M');
+
+// Настройки безопасности заголовков
+header('X-Content-Type-Options: nosniff');
+header('X-Frame-Options: DENY');
+header('X-XSS-Protection: 1; mode=block');
+header('Referrer-Policy: strict-origin-when-cross-origin');
+
+// Подключение к базе данных
+try {
+    $dsn = "mysql:host=" . DB_HOST . ";dbname=" . DB_NAME . ";charset=" . DB_CHARSET;
+    $options = [
+        PDO::ATTR_ERRMODE            => PDO::ERRMODE_EXCEPTION,
+        PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
+        PDO::ATTR_EMULATE_PREPARES   => false,
+        PDO::MYSQL_ATTR_INIT_COMMAND => "SET NAMES " . DB_CHARSET
+    ];
+    
+    $pdo = new PDO($dsn, DB_USER, DB_PASS, $options);
+} catch (PDOException $e) {
+    error_log("Database connection failed: " . $e->getMessage());
+    die("Ошибка подключения к базе данных. Проверьте настройки.");
+}
+
+// Глобальные константы приложения
+define('SITE_NAME', 'ООО Аплана');
+define('SITE_URL', 'https://yourdomain.com');
+define('ADMIN_EMAIL', 'admin@yourdomain.com');
+define('UPLOAD_PATH', __DIR__ . '/../uploads/');
+define('MAX_FILE_SIZE', 5 * 1024 * 1024); // 5MB
+
+// Настройки пагинации
+define('ITEMS_PER_PAGE', 10);
+define('NEWS_PER_PAGE', 6);
+define('PORTFOLIO_PER_PAGE', 9);
+
+// Настройки безопасности
+define('PASSWORD_MIN_LENGTH', 6);
+define('SESSION_LIFETIME', 86400); // 24 часа
+define('CSRF_TOKEN_LIFETIME', 3600); // 1 час
+
+// Настройки email (если используется)
+define('SMTP_HOST', 'smtp.gmail.com');
+define('SMTP_PORT', 587);
+define('SMTP_USERNAME', 'your-email@gmail.com');
+define('SMTP_PASSWORD', 'your-app-password');
+define('SMTP_ENCRYPTION', 'tls');
+
+// Режим отладки (установите false в продакшене)
+define('DEBUG_MODE', true);
+
+if (DEBUG_MODE) {
+    ini_set('display_errors', 1);
+    error_reporting(E_ALL);
+} else {
+    ini_set('display_errors', 0);
+    error_reporting(0);
+}
+?>
